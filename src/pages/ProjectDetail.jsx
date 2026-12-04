@@ -20,7 +20,7 @@ function ExternalProjectLink({ href, children, primary = false }) {
       className={`button${primary ? ' button-primary' : ' button-quiet'}`}
       href={safeHref}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
     >
       {children} <ExternalLink size={15} aria-hidden="true" />
     </a>
@@ -105,10 +105,10 @@ function ProjectDetail() {
         />
         <Reveal className="project-detail-cover">
           <ProjectMedia
-            className="project-detail-cover-image"
+            className={`project-detail-cover-image${project.coverFit === 'contain' ? ' project-detail-cover-image-contain' : ''}`}
             src={project.coverImage}
-            alt={`${project.title} cover`}
-            placeholder="Add a cover image to this project"
+            alt={project.coverAlt || `${project.title} cover`}
+            placeholder="No project cover image is available"
           />
           <span className="project-detail-cover-label"><Sparkles size={14} /> PROJECT OVERVIEW</span>
         </Reveal>
@@ -145,7 +145,7 @@ function ProjectDetail() {
             <Reveal className="project-detail-section">
               <div className="detail-section-heading">
                 <span className="eyebrow"><span className="eyebrow-mark" /> BEHIND THE BUILD</span>
-                <h2>Screenshots &amp; demo</h2>
+                <h2>Project screenshots</h2>
               </div>
               {screenshots.length ? (
                 <div className="project-gallery">
@@ -161,7 +161,7 @@ function ProjectDetail() {
                     </figure>
                   ))}
                 </div>
-              ) : <p className="project-detail-placeholder">Add screenshots in <code>src/data/projects.js</code> to show the project gallery.</p>}
+              ) : <p className="project-detail-placeholder">No additional screenshots are available for this repository.</p>}
               {video?.type === 'file' && (
                 <video className="project-video" controls playsInline preload="none" aria-label={`${project.title} demo video`}>
                   <source src={video.src} />

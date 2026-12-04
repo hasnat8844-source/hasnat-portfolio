@@ -1,12 +1,29 @@
-import { ArrowUpRight, BrainCircuit, Compass, Lightbulb, Target } from 'lucide-react'
+import { ArrowUpRight, BrainCircuit, Code2, Eye, GitBranch } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import PageHeading from '../components/PageHeading.jsx'
-import ProfileVisual from '../components/ProfileVisual.jsx'
 import Reveal from '../components/Reveal.jsx'
 
-const interests = [
-  { icon: BrainCircuit, title: 'Intelligent systems', text: 'Artificial intelligence, machine learning, and deep learning.' },
-  { icon: Lightbulb, title: 'Visual understanding', text: 'Computer vision, image processing, and object detection.' },
-  { icon: Compass, title: 'Product thinking', text: 'Turning technical possibilities into useful, human-centered tools.' },
+const highlights = [
+  {
+    icon: BrainCircuit,
+    title: 'Applied machine learning',
+    text: 'Tabular classification workflows, preprocessing, model comparison, and evaluation.',
+  },
+  {
+    icon: Eye,
+    title: 'Computer vision',
+    text: 'Image processing and image-classification projects using OpenCV and deep-learning tools.',
+  },
+  {
+    icon: Code2,
+    title: 'Web & app development',
+    text: 'Responsive React websites and Flutter app features contributed during internship.',
+  },
+  {
+    icon: GitBranch,
+    title: 'Practical, documented work',
+    text: 'Public notebooks and READMEs make project scope, techniques, and limitations inspectable.',
+  },
 ]
 
 function About() {
@@ -14,34 +31,37 @@ function About() {
     <div className="page-enter">
       <section className="page-container interior-page">
         <PageHeading
-          eyebrow="A LITTLE ABOUT ME"
-          title={<>Who am <span className="gradient-text">I?</span></>}
-          description="A curious builder drawn to the ways intelligent technology can make a practical difference."
+          eyebrow="ABOUT"
+          title={<>A practice in <span className="gradient-text">curiosity.</span></>}
+          description="An introduction to the questions I explore, the way I approach a project, and the work I hope to do next."
         />
-        <div className="about-layout">
-          <Reveal className="about-visual">
-            <ProfileVisual />
+        <div className="about-editorial">
+          <Reveal className="about-side-note">
+            <span>MUHAMMAD HASNAT ABBASI</span>
+            <span>AI/ML · WEB · APP DEVELOPER</span>
+            <span>01 — PROFILE</span>
           </Reveal>
-          <Reveal className="about-copy" delay={100}>
-            <span className="about-small-label">MUHAMMAD HASNAT / DEVELOPER</span>
-            <h2>Building at the edge of <span className="gradient-text">intelligence.</span></h2>
+          <Reveal className="about-copy" delay={80}>
+            <h2>From a question to a <em>working experiment.</em></h2>
             <p>
-              I&apos;m Muhammad Hasnat, an AI and Computer Vision Developer. I build intelligent
-              solutions using Artificial Intelligence, Machine Learning, Computer Vision,
-              Deep Learning, and modern software technologies.
+              My academic background is a Bachelor of Science in Computer Science – Artificial
+              Intelligence at BIMS, PMAS Arid Agriculture University in Rawalpindi. My interests
+              include machine learning, deep learning, NLP, and computer vision.
             </p>
             <p>
-              My focus is on exploring how these fields can come together to solve real problems
-              — from understanding visual information to creating thoughtful software experiences.
+              I&apos;ve explored these areas through academic and personal projects, and completed
+              practical AI training at TechBloom. My AI and Android internship at Solfreaks
+              provided experience contributing to AI-enabled mobile-app work.
             </p>
-            <div className="about-facts">
-              <div><span>BACKGROUND</span><strong>AI · Vision · Software</strong></div>
-              <div><span>CURRENT INTEREST</span><strong>Applied intelligence</strong></div>
-            </div>
-            <div className="about-signature">
-              <span className="signature-name">Muhammad Hasnat</span>
-              <span className="signature-caption">Curious by design <ArrowUpRight size={13} /></span>
-            </div>
+            <p>
+              My approach is to understand the data, build a repeatable workflow, compare results,
+              and document limitations. I&apos;m seeking junior developer roles with IT companies
+              and software houses, where I can contribute across web, Flutter app, and AI/ML work.
+              I also welcome new client projects.
+            </p>
+            <Link className="text-link about-project-link" to="/projects">
+              Read the project notes <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -49,30 +69,29 @@ function About() {
       <section className="section-block about-interests">
         <div className="page-container">
           <Reveal className="section-title">
-            <span className="eyebrow"><span className="eyebrow-mark" /> WHAT DRIVES ME</span>
-            <h2>Interests &amp; direction</h2>
-            <p>A few themes that shape the work I want to do next.</p>
+            <span className="eyebrow">PROFESSIONAL HIGHLIGHTS</span>
+            <h2>What the work reflects</h2>
+            <p>Areas of practice visible in my public projects, without inflated metrics or claims.</p>
           </Reveal>
-          <div className="interest-grid">
-            {interests.map(({ icon: Icon, title, text }, index) => (
+          <div className="interest-list">
+            {highlights.map(({ icon: Icon, title, text }, index) => (
               <Reveal key={title} delay={index * 80}>
-                <article className="interest-card">
-                  <Icon size={21} aria-hidden="true" />
+                <article className="interest-row">
+                  <span className="interest-index">0{index + 1}</span>
+                  <Icon size={19} aria-hidden="true" />
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               </Reveal>
             ))}
           </div>
-          <Reveal className="about-stats" delay={100}>
-            <div className="stats-intro">
-              <span className="eyebrow"><span className="eyebrow-mark" /> THE JOURNEY SO FAR</span>
-              <h3>Milestones, <span className="gradient-text">your way.</span></h3>
-              <p>Replace these placeholders with your verified experience and completed project counts.</p>
-            </div>
-            <div className="stat-item"><strong>—</strong><span>Years of experience</span></div>
-            <div className="stat-item"><strong>—</strong><span>Completed projects</span></div>
-            <Target className="stats-decoration" size={30} aria-hidden="true" />
+          <Reveal className="about-note" delay={100}>
+            <span className="eyebrow">A NOTE ON SCOPE</span>
+            <p>
+              Public repositories currently focus on AI/ML notebooks. This portfolio demonstrates
+              my web work, and my Flutter experience includes internship contributions. I welcome
+              new client projects without claiming unpublished client work.
+            </p>
           </Reveal>
         </div>
       </section>

@@ -1,6 +1,6 @@
-# Muhammad Hasnat — Portfolio
+# Muhammad Hasnat Abbasi — Portfolio
 
-A responsive React and Vite portfolio with six routes, light and dark themes, editable project and skill content, and a contact form that clearly reports when it has not been connected to a service.
+A responsive React and Vite portfolio for AI/ML engineering, applied machine learning, and computer-vision work. Its paper-led editorial design uses an asymmetric home page, varied project layouts, a responsive React Router navigation, a persistent light/dark theme, and a Formspree contact form that reports clearly when the service is not configured.
 
 ## Run locally
 
@@ -9,18 +9,33 @@ npm install
 npm run dev
 ```
 
-Run `npm run build` for a production build and `npm run lint` for Oxlint.
+Run `npm run lint` and `npm run build` to validate the app and create a production build.
 
-## Personalize the portfolio
+## Project content
 
-- Add your portrait and replace the profile placeholder in `src/components/ProfileVisual.jsx`.
-- Add only verified project details, cover images, screenshots, demo videos, and real GitHub/demo URLs in `src/data/projects.js`. The gallery stays empty until you add projects.
-- Set WhatsApp, GitHub, LinkedIn, Fiverr, and email values in `src/data/socialLinks.js`. Leave values empty until you have the real contact URL.
-- Add your verified education, work history, achievements, and certifications to `src/data/experience.js`.
-- Skill levels start unset. Choose them on the Skills page, or change the skill list in `src/data/skills.js`.
-- Replace the experience and completed-project count placeholders on the About page with verified numbers.
-- Add your own PDF as `public/resume.pdf`. The Home page checks that the file exists before showing the download link.
-- Create a Formspree form, set `VITE_FORMSPREE_ENDPOINT` in `.env.local` to the endpoint issued by Formspree, then restart Vite. `.env.local` is ignored by git. No API/private key is needed in the browser.
-- The contact form uses Formspree's JSON endpoint, browser required/email validation, and a honeypot field. It shows success only after Formspree returns a successful response.
+The project gallery is maintained in `src/data/projects.js`. It currently links to public repositories verified from their repository metadata and READMEs:
 
-The theme selection is saved in browser local storage.
+- [College Admission Prediction](https://github.com/hasnat8844-source/Genz-College-Admission-prediction)
+- [SMS Spam Detection](https://github.com/hasnat8844-source/Spam-detcetion-)
+- [Heart Disease Prediction](https://github.com/hasnat8844-source/heart-disease-prediction)
+- [X-Ray Pneumonia Detection](https://github.com/hasnat8844-source/X-Ray-Pneumonia-detection-Using-CNN)
+- [OpenCV Image Processing Projects](https://github.com/hasnat8844-source/OpenCV-Basic-Image-Processing-Projects)
+
+No live-demo links are listed because no working demos were verified. Add a `demoUrl` only after a real demo is available. The skills page intentionally leaves unverified categories and proficiency levels unclaimed.
+
+## Experience and courses
+
+The Experience page lists the AI and Android internship at Solfreaks (Private) Limited and details transcribed from the supplied certificate. The Courses page lists the Artificial Intelligence course completed at TechBloom IT Training and Education Centre from September to November 2025. These records are maintained in `src/data/experience.js`.
+
+The public certificate images are in `public/certificates/`. The internship image is a derived copy with the government ID number redacted; the supplied original is not included.
+
+## Personal details and integrations
+
+- GitHub is configured in `src/data/socialLinks.js`. Add LinkedIn or email only when the correct public URL or address is available.
+- A resume PDF was not present when this portfolio was updated. Add a verified file as `public/resume.pdf`; the home page checks that it exists before showing a download link.
+- To connect the contact form, set `VITE_FORMSPREE_ENDPOINT` in `.env.local` to the Formspree endpoint issued for your form, then restart Vite. `.env.local` is ignored by git. The form uses browser validation, a honeypot, and success/error states.
+- The BSCS entry is only referenced in a public project README; institution, dates, and completion status are not provided. Keep future profile details accurate and evidence-based.
+
+## Deployment
+
+The Vite base path and React Router basename are configured for GitHub Pages at `/hasnat-portfolio/`. Keep these aligned with the repository's deployment setup.

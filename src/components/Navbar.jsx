@@ -9,6 +9,8 @@ const navigation = [
   { label: 'Skills', to: '/skills' },
   { label: 'Projects', to: '/projects' },
   { label: 'Experience', to: '/experience' },
+  { label: 'Education', to: '/education' },
+  { label: 'Courses', to: '/courses' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -22,10 +24,11 @@ function Navbar({ theme, onThemeChange }) {
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <nav className="navbar page-container" aria-label="Main navigation">
-        <NavLink className="brand" to="/" aria-label="Hasnat home">
-          <span className="brand-mark">MH</span>
-          <span className="brand-name">Hasnat<span className="brand-period">.</span></span>
+        <NavLink className="brand" to="/" aria-label="Muhammad Hasnat Abbasi home">
+          <span className="brand-mark">H</span>
+          <span className="brand-name">HAS NAT<span className="brand-period"> / AI</span></span>
         </NavLink>
 
         <button

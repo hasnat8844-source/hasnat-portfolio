@@ -9,6 +9,8 @@ const footerLinks = [
   { label: 'Skills', to: '/skills' },
   { label: 'Projects', to: '/projects' },
   { label: 'Experience', to: '/experience' },
+  { label: 'Education', to: '/education' },
+  { label: 'Courses', to: '/courses' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -18,11 +20,11 @@ function Footer() {
       <div className="page-container">
         <div className="footer-main">
           <div className="footer-intro">
-            <Link className="brand" to="/" aria-label="Hasnat home">
-              <span className="brand-mark">MH</span>
-              <span className="brand-name">Hasnat<span className="brand-period">.</span></span>
+            <Link className="brand" to="/" aria-label="Muhammad Hasnat Abbasi home">
+              <span className="brand-mark">H</span>
+              <span className="brand-name">HAS NAT<span className="brand-period"> / AI</span></span>
             </Link>
-            <p>Building intelligent experiences with AI, computer vision, and thoughtful software.</p>
+            <p>AI/ML, web, and Flutter app developer building practical digital products.</p>
             <SocialLinks className="footer-socials" />
           </div>
           <div className="footer-nav-wrap">
@@ -34,14 +36,14 @@ function Footer() {
             </div>
           </div>
           <div className="footer-note">
-            <span className="eyebrow"><span className="eyebrow-mark" /> AI &amp; COMPUTER VISION</span>
-            <p>Have an idea where AI can make a difference?</p>
-            <Link className="footer-contact-link" to="/contact">Let&apos;s make it real <ArrowUpRight size={15} /></Link>
+            <span className="eyebrow">OPEN TO ROLES & CLIENT WORK</span>
+            <p>Building a website, mobile app, or AI project?</p>
+            <Link className="footer-contact-link" to="/contact">Get in touch <ArrowUpRight size={15} /></Link>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {currentYear} Muhammad Hasnat. All rights reserved.</span>
-          <span className="footer-built">Designed with curiosity <span aria-hidden="true">✦</span></span>
+          <span>© {currentYear} Muhammad Hasnat Abbasi. All rights reserved.</span>
+          <span className="footer-built">Designed with curiosity</span>
           <a className="back-to-top" href="#top" onClick={(event) => {
             event.preventDefault()
             window.scrollTo({ top: 0, behavior: 'smooth' })

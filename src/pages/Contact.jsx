@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import {
   ArrowUpRight,
-  BriefcaseBusiness,
   Code2,
   ContactRound,
   Mail,
@@ -13,27 +12,6 @@ import Reveal from '../components/Reveal.jsx'
 import { contactDetails } from '../data/socialLinks.js'
 
 const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT || ''
-
-const contactItems = [
-  {
-    label: 'LinkedIn',
-    value: contactDetails.linkedin ? 'Open profile' : '',
-    href: contactDetails.linkedin,
-    icon: ContactRound,
-  },
-  {
-    label: 'GitHub',
-    value: contactDetails.github ? 'Open profile' : '',
-    href: contactDetails.github,
-    icon: Code2,
-  },
-  {
-    label: 'Fiverr',
-    value: contactDetails.fiverr ? 'Open profile' : '',
-    href: contactDetails.fiverr,
-    icon: BriefcaseBusiness,
-  },
-]
 
 function isConfiguredFormspreeEndpoint(value) {
   try {
@@ -58,6 +36,11 @@ function getHttpsUrl(value) {
 const formspreeConfigured = isConfiguredFormspreeEndpoint(formspreeEndpoint)
 const whatsappUrl = getHttpsUrl(contactDetails.whatsapp)
 const emailUrl = contactDetails.email ? `mailto:${contactDetails.email}` : ''
+const contactItems = [
+  { label: 'GitHub', value: 'Open profile', href: contactDetails.github, icon: Code2 },
+  { label: 'LinkedIn', value: 'Open profile', href: contactDetails.linkedin, icon: ContactRound },
+  { label: 'Email', value: contactDetails.email, href: emailUrl, icon: Mail },
+].filter(({ href }) => href)
 
 function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -133,27 +116,23 @@ function Contact() {
         <PageHeading
           eyebrow="GET IN TOUCH"
           title={<>Let&apos;s work <span className="gradient-text">together.</span></>}
-          description="Have a project in mind or want to talk about intelligent technology? Send a note and let’s start a conversation."
+          description="Have a project in mind or want to talk about applied AI? Use the verified profile link or send a message if the contact form is configured."
         />
         <div className="contact-layout">
           <Reveal className="contact-aside">
             <span className="contact-icon"><MessageSquareText size={22} aria-hidden="true" /></span>
             <h2>Have something <span className="gradient-text">in mind?</span></h2>
-            <p>I&apos;m interested in thoughtful problems at the intersection of AI, computer vision, and software.</p>
+            <p>I&apos;m interested in AI/ML engineering, computer vision, and useful software. GitHub is the verified direct profile currently available.</p>
             <div className="contact-shortcuts" aria-label="Direct contact">
-              {whatsappUrl ? (
-                <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
+              {whatsappUrl && (
+                <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={15} aria-hidden="true" /> Chat on WhatsApp
                 </a>
-              ) : (
-                <span className="button button-quiet shortcut-unavailable">WhatsApp not configured</span>
               )}
-              {emailUrl ? (
+              {emailUrl && (
                 <a className="button button-quiet" href={emailUrl}>
                   <Mail size={15} aria-hidden="true" /> Email me
                 </a>
-              ) : (
-                <span className="button button-quiet shortcut-unavailable">Email not configured</span>
               )}
             </div>
             <div className="contact-detail-list">
@@ -166,16 +145,23 @@ function Contact() {
                       <a
                         href={href}
                         target={href.startsWith('http') ? '_blank' : undefined}
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         {value} <ArrowUpRight size={13} aria-hidden="true" />
                       </a>
-                    ) : <strong>Not configured yet</strong>}
+                    ) : <strong>{value}</strong>}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="contact-edit-note">Edit your details and URLs in <code>src/data/socialLinks.js</code>.</p>
+            {!contactDetails.email && !contactDetails.linkedin && (
+              <p className="contact-edit-note">Email and LinkedIn details were not included in the supplied materials.</p>
+            )}
+            {contactDetails.github && (
+              <a className="button button-quiet contact-github" href={contactDetails.github} target="_blank" rel="noopener noreferrer">
+                Open GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
           </Reveal>
           <Reveal className="contact-form-wrap" delay={100}>
             <form className="contact-form" onSubmit={handleSubmit}>

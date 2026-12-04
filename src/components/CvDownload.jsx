@@ -3,20 +3,21 @@ import { Download } from 'lucide-react'
 
 function CvDownload() {
   const [status, setStatus] = useState('checking')
+  const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`
 
   useEffect(() => {
     const controller = new AbortController()
 
     async function checkCv() {
       try {
-        let response = await fetch('/resume.pdf', {
+        let response = await fetch(resumeUrl, {
           method: 'HEAD',
           cache: 'no-store',
           signal: controller.signal,
         })
 
         if (response.status === 405 || response.status === 501) {
-          response = await fetch('/resume.pdf', { signal: controller.signal })
+          response = await fetch(resumeUrl, { signal: controller.signal })
           if (response.body) await response.body.cancel()
         }
 
@@ -30,12 +31,12 @@ function CvDownload() {
 
     checkCv()
     return () => controller.abort()
-  }, [])
+  }, [resumeUrl])
 
   if (status === 'available') {
     return (
-      <a className="button button-quiet" href="/resume.pdf" download>
-        Download CV <Download size={15} aria-hidden="true" />
+      <a className="button button-quiet" href={resumeUrl} download>
+        Download resume <Download size={15} aria-hidden="true" />
       </a>
     )
   }
@@ -47,8 +48,8 @@ function CvDownload() {
   return (
     <span className="cv-download-unavailable" role="status">
       {status === 'missing'
-        ? <>CV not added yet. Add your PDF as <code>public/resume.pdf</code>.</>
-        : 'CV availability could not be checked. Refresh the page to try again.'}
+        ? 'Resume not available yet.'
+        : 'Resume availability could not be checked. Refresh the page to try again.'}
     </span>
   )
 }
